@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>龙岗区龙湖学校 - 活力教育，育厚德之人才</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="main-header transparent" id="mainNav">
+    <div class="header-left">
+      <img src="/images/logo/longhu.JPG" alt="龙湖学校" class="logo">
+      <div class="header-title">
+        <span class="school-name">龙湖学校</span>
+        <span class="school-english">Longhu School</span>
+      </div>
+    </div>
+    <div class="header-right">
+      <a class="nav-btn active" href="/" id="homeNavBtn">首页</a>
+      <div class="nav-dropdown">
+        <a class="nav-btn dropdown-toggle" href="/school.html">学校办学</a>
+        <div class="nav-dropdown-content">
+          <a href="/vitality.html">活力教育</a>
+          <a href="/charm.html">八大魅力</a>
+        </div>
+      </div>
+      <a class="nav-btn" href="/clubs.html">社团课程</a>
+      <a class="nav-btn" href="/admission.html">入学报名</a>
+    </div>
+  </nav>
+
+  <style>
+    .hero-content .animate-title {
+      animation: slideUpTitle 1.2s ease-out forwards;
+    }
+    .hero-content .animate-subtitle {
+      animation: slideUpSubtitle 1s ease-out 0.4s forwards;
+    }
+    .hero-content .animate-motto {
+      animation: slideUpMotto 1s ease-out 0.8s forwards;
+    }
+    .hero-content .animate-btn {
+      animation: slideUpBtn 1s ease-out 1.2s forwards;
+    }
+    @keyframes slideUpTitle {
+      0% { opacity: 0; transform: translateY(60px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slideUpSubtitle {
+      0% { opacity: 0; transform: translateY(40px); }
+      100% { opacity: 0.9; transform: translateY(0); }
+    }
+    @keyframes slideUpMotto {
+      0% { opacity: 0; transform: translateY(40px); }
+      100% { opacity: 0.95; transform: translateY(0); }
+    }
+    @keyframes slideUpBtn {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+
+  <section id="home" class="hero-section">
+    <div class="hero-overlay">
+      <div class="hero-content">
+        <h1 class="hero-title" style="opacity: 0; transform: translateY(60px);">龙岗区龙湖学校</h1>
+        <p class="hero-subtitle" style="opacity: 0; transform: translateY(40px);">Longhu School · Longgang District</p>
+        <p class="hero-motto" style="opacity: 0; transform: translateY(40px);">果敢刚毅  修身明礼</p>
+        <a href="/about.html" class="hero-btn" style="opacity: 0; transform: translateY(30px);">了解更多</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer-section">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-12 footer-content">
+          <div class="footer-left">
+            <img src="/images/logo/longhu.JPG" alt="龙湖学校" class="footer-logo">
+            <div class="footer-info">
+              <h4>联系方式</h4>
+              <p>地址：龙岗区平湖街道龙湖学校</p>
+              <p>电话：0755-89236510</p>
+            </div>
+          </div>
+          <div class="footer-right">
+            <div class="footer-photos">
+              <div class="footer-photo-item">
+                <img src="/images/ruxue/zhaosheng.png" alt="招生宣传" class="footer-photo">
+                <span class="footer-photo-label">招生办</span>
+              </div>
+              <div class="footer-photo-item">
+                <img src="/images/ruxue/ss.png" alt="宣传" class="footer-photo">
+                <span class="footer-photo-label">视频号</span>
+              </div>
+              <div class="footer-photo-item">
+                <img src="/images/ruxue/douying.jpg" alt="抖音" class="footer-photo">
+                <span class="footer-photo-label">抖音号</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>龙岗区龙湖学校 版权所有</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const homeBtn = document.getElementById('homeNavBtn');
+      const heroTitle = document.querySelector('.hero-content h1');
+      const heroSubtitle = document.querySelector('.hero-content p.hero-subtitle');
+      const heroMotto = document.querySelector('.hero-content p.hero-motto');
+      const heroBtn = document.querySelector('.hero-content a.hero-btn');
+      
+      function startAnimation() {
+        heroTitle.classList.remove('animate-title');
+        heroSubtitle.classList.remove('animate-subtitle');
+        heroMotto.classList.remove('animate-motto');
+        heroBtn.classList.remove('animate-btn');
+        
+        heroTitle.style.opacity = '0';
+        heroTitle.style.transform = 'translateY(60px)';
+        heroSubtitle.style.opacity = '0';
+        heroSubtitle.style.transform = 'translateY(40px)';
+        heroMotto.style.opacity = '0';
+        heroMotto.style.transform = 'translateY(40px)';
+        heroBtn.style.opacity = '0';
+        heroBtn.style.transform = 'translateY(30px)';
+        
+        setTimeout(function() {
+          heroTitle.classList.add('animate-title');
+          heroSubtitle.classList.add('animate-subtitle');
+          heroMotto.classList.add('animate-motto');
+          heroBtn.classList.add('animate-btn');
+        }, 50);
+      }
+      
+      homeBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        startAnimation();
+      });
+      
+      startAnimation();
+    });
+  </script>
+</body>
+</html>

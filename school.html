@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>学校办学 - 龙湖学校</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .school-section {
+      padding: 80px 0;
+    }
+    .school-section.bg-gradient {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    .school-section.bg-light {
+      background: #f8fafc;
+    }
+    .section-heading {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    .section-heading h2 {
+      font-size: 36px;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 16px;
+    }
+    .section-heading p {
+      font-size: 18px;
+      color: #64748b;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .school-section.bg-gradient .section-heading h2,
+    .school-section.bg-gradient .section-heading p {
+      color: white;
+    }
+    .feature-card {
+      background: white;
+      border-radius: 16px;
+      padding: 40px 32px;
+      text-align: center;
+      transition: all 0.4s ease;
+      border: none;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    }
+    .feature-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.1);
+    }
+    .feature-card h3 {
+      font-size: 20px;
+      font-weight: 600;
+      color: #1e293b;
+      margin-bottom: 16px;
+      margin-top: 0;
+    }
+    .feature-card p {
+      font-size: 14px;
+      color: #64748b;
+      line-height: 1.7;
+    }
+    .charm-overview {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .hexagon-container {
+      position: relative;
+      width: 100%;
+      max-width: 900px;
+      height: 620px;
+      margin: 0 auto 10px;
+    }
+    .hexagon-item {
+      position: absolute;
+    }
+    .hexagon {
+      width: 180px;
+      height: 207px;
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      border: none;
+    }
+    .hexagon.small {
+      width: 80px;
+      height: 92px;
+    }
+    .hexagon.dark-gray {
+      background: linear-gradient(135deg, #4a5568 0%, #2d3748 100%);
+    }
+    .hexagon.dark-gray .hexagon-content {
+      color: white;
+    }
+    .hexagon.blue {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    }
+    .hexagon.blue .hexagon-content {
+      color: white;
+    }
+    .hexagon.light-gray {
+      background: linear-gradient(135deg, #cbd5e0 0%, #a0aec0 100%);
+    }
+    .hexagon.light-gray .hexagon-content {
+      color: #1e293b;
+    }
+    .hexagon-content {
+      text-align: center;
+      padding: 25px;
+    }
+    .hexagon-content h4 {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .hexagon-content p {
+      font-size: 14px;
+      line-height: 1.5;
+      margin: 0;
+    }
+    .hex-1 { top: 50px; left: 350px; }
+    .hex-2 { top: 0px; left: 560px; }
+    .hex-3 { top: 100px; left: 100px; }
+    .hex-4 { top: 150px; left: 700px; }
+    .hex-5 { top: 220px; left: 250px; }
+    .hex-6 { top: 270px; left: 500px; }
+    .hex-7 { top: 320px; left: 50px; }
+    .hex-8 { top: 380px; left: 680px; }
+    .charm-item {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      transition: all 0.3s ease;
+    }
+    .charm-item:hover {
+      background: rgba(255, 255, 255, 0.15);
+      transform: translateY(-4px);
+    }
+    .charm-item .charm-number {
+      font-size: 32px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.3);
+      display: block;
+      margin-bottom: 8px;
+    }
+    .charm-item h4 {
+      font-size: 16px;
+      font-weight: 600;
+      color: white;
+      margin-bottom: 8px;
+    }
+    .charm-item p {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.8);
+      line-height: 1.6;
+    }
+    .explore-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 32px;
+      background: white;
+      color: #1e3a5f;
+      text-decoration: none;
+      border-radius: 30px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      margin-top: 5px;
+    }
+    .explore-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+    .explore-btn.secondary {
+      background: transparent;
+      color: white;
+      border: 2px solid white;
+    }
+    .explore-btn.secondary:hover {
+      background: white;
+      color: #1e3a5f;
+    }
+    @media (max-width: 992px) {
+      .charm-overview {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 768px) {
+      .charm-overview {
+        grid-template-columns: 1fr;
+      }
+      .section-heading h2 {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="main-header" id="mainNav">
+    <div class="header-left">
+      <img src="/images/logo/longhu.JPG" alt="龙湖学校" class="logo">
+      <div class="header-title">
+        <span class="school-name">龙湖学校</span>
+        <span class="school-english">Longhu School</span>
+      </div>
+    </div>
+    <div class="header-right">
+      <a class="nav-btn" href="/">首页</a>
+      <div class="nav-dropdown">
+        <a class="nav-btn dropdown-toggle active" href="/school.html">学校办学</a>
+        <div class="nav-dropdown-content">
+          <a href="/vitality.html">活力教育</a>
+          <a href="/charm.html">八大魅力</a>
+        </div>
+      </div>
+      <a class="nav-btn" href="/clubs.html">社团课程</a>
+      <a class="nav-btn" href="/admission.html">入学报名</a>
+    </div>
+  </nav>
+
+  <section class="page-banner">
+    <div class="page-banner-overlay">
+      <h1>学校办学</h1>
+      <p>活力教育 · 八大魅力</p>
+    </div>
+  </section>
+
+  <section class="school-section bg-light">
+    <div class="container">
+      <h2 class="section-title">活力教育</h2>
+      <p class="section-desc">实施活力教育，育厚德之品行，育博学之学识，育活力之人才</p>
+      <div class="row align-items-start">
+        <div class="col-lg-5">
+          <img src="/images/huolijiaoyu/123.png" alt="活力教育" class="img-fluid rounded shadow w-100 mb-1">
+          <div class="bg-white rounded shadow p-4 d-flex align-items-center justify-content-center" style="height: 85px;">
+            <p class="mb-0" style="line-height: 1.8; color: #333;">践行活力教育，培育向阳向上好少年</p>
+          </div>
+        </div>
+        <div class="col-lg-7">
+          <div class="row g-4">
+            <div class="col-md-6">
+              <div class="feature-card">
+                <h3>活力德育</h3>
+                <p>培养学生良好品德，塑造健康人格，让每一个孩子都能成为有道德、有责任感的新时代少年。</p>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="feature-card">
+                <h3>活力课堂</h3>
+                <p>创新教学模式，激发学习兴趣，让课堂充满活力，让学习成为一种快乐和享受。</p>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="feature-card">
+                <h3>活力体育</h3>
+                <p>强健体魄，阳光运动，培养学生的体育精神和健康生活方式。</p>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="feature-card">
+                <h3>活力艺术</h3>
+                <p>培养艺术素养，展现个性风采，让每个孩子都能在艺术的天空中自由翱翔。</p>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="feature-card">
+                <h3>活力实践</h3>
+                <p>注重实践能力，培养创新精神，让学生在实践中成长，在探索中进步。</p>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="feature-card">
+                <h3>活力创新</h3>
+                <p>鼓励创新思维，培养创造能力，让每个孩子都能发挥潜能，实现梦想。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <h2 class="section-title">八大魅力</h2>
+      <p class="section-desc">立德树人，全面发展，打造魅力校园</p>
+      <div class="hexagon-container">
+        <div class="hexagon-item hex-1">
+          <div class="hexagon dark-gray">
+            <div class="hexagon-content">
+              <h4>魅力德育</h4>
+              <p>立德树人，培养品德高尚的新时代少年</p>
+            </div>
+          </div>
+        </div>
+        <div class="hexagon-item hex-2">
+          <div class="hexagon dark-gray">
+            <div class="hexagon-content">
+              <h4>魅力教学</h4>
+              <p>高效课堂，激发学习兴趣与潜能</p>
+            </div>
+          </div>
+        </div>
+        <div class="hexagon-item hex-3">
+          <div class="hexagon blue">
+            <div class="hexagon-content">
+              <h4>魅力体育</h4>
+              <p>强健体魄，塑造阳光自信的精神风貌</p>
+            </div>
+          </div>
+        </div>
+        <div class="hexagon-item hex-4">
+          <div class="hexagon dark-gray">
+            <div class="hexagon-content">
+              <h4>魅力艺术</h4>
+              <p>陶冶情操，展现艺术才华与创造力</p>
+            </div>
+          </div>
+        </div>
+        <div class="hexagon-item hex-5">
+          <div class="hexagon blue">
+            <div class="hexagon-content">
+              <h4>魅力科技</h4>
+              <p>探索创新，培养科学思维与实践能力</p>
+            </div>
+          </div>
+        </div>
+        <div class="hexagon-item hex-6">
+          <div class="hexagon light-gray">
+            <div class="hexagon-content">
+              <h4>魅力阅读</h4>
+              <p>书香校园，培养阅读习惯与人文素养</p>
+            </div>
+          </div>
+        </div>
+        <div class="hexagon-item hex-7">
+          <div class="hexagon dark-gray">
+            <div class="hexagon-content">
+              <h4>魅力社团</h4>
+              <p>多彩活动，丰富课余生活与兴趣爱好</p>
+            </div>
+          </div>
+        </div>
+        <div class="hexagon-item hex-8">
+          <div class="hexagon light-gray">
+            <div class="hexagon-content">
+              <h4>魅力家校</h4>
+              <p>携手共育，构建和谐育人环境</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="text-center mt-2">
+        <a href="/vitality.html" class="explore-btn">探索更多</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer-section">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-12 footer-content">
+          <div class="footer-left">
+            <img src="/images/logo/longhu.JPG" alt="龙湖学校" class="footer-logo">
+            <div class="footer-info">
+              <h4>联系方式</h4>
+              <p>地址：龙岗区平湖街道龙湖学校</p>
+              <p>电话：0755-89236510</p>
+            </div>
+          </div>
+          <div class="footer-right">
+            <div class="footer-photos">
+              <div class="footer-photo-item">
+                <img src="/images/ruxue/zhaosheng.png" alt="招生宣传" class="footer-photo">
+                <span class="footer-photo-label">招生办</span>
+              </div>
+              <div class="footer-photo-item">
+                <img src="/images/ruxue/ss.png" alt="宣传" class="footer-photo">
+                <span class="footer-photo-label">视频号</span>
+              </div>
+              <div class="footer-photo-item">
+                <img src="/images/ruxue/douying.jpg" alt="抖音" class="footer-photo">
+                <span class="footer-photo-label">抖音号</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>龙岗区龙湖学校 版权所有</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
